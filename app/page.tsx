@@ -1,65 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/components/navbar";
+import ModernCard from "@/components/featureSection";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-neutral-950">
+      <Navbar />
+      <main className="max-w-7xl mx-auto px-6 pb-20">
+        <div className="flex flex-col justify-center text-center h-screen space-y-8">
+          <h2 className="text-5xl md:text-6xl font-bold text-white leading-tight">
+            DeepSeer is a purpose-built tool for
+            <span className="block text-gray-400 mt-2">
+              detecting news bias and misinformation
+            </span>
+          </h2>
+
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+            Meet the system for modern media literacy. Analyze bias, verify
+            credibility, and understand narratives with AI.
           </p>
+
+          <div className="flex gap-4 justify-center items-center">
+            <Link
+              href="/analyzer"
+              className="px-6 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-100 transition"
+            >
+              Start analyzing
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="px-6 py-3 text-gray-300 hover:text-white transition flex items-center gap-2 group"
+            >
+              <span>New: AI Chat Assistant</span>
+              <svg
+                className="w-4 h-4 group-hover:translate-x-1 transition"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Features Grid */}
+        <div id="features" className="grid md:grid-cols-3 gap-6 mt-24">
+          <ModernCard
+            title="Bias Detection"
+            description="Multi-label classification identifies political slant, sensationalism, framing, and omission."
+          />
+          <ModernCard
+            title="Highlighted Explanations"
+            description="See exactly which sentences contribute to bias with AI-powered highlighting."
+          />
+          <ModernCard
+            title="Neutral Rewrites"
+            description="Get instant neutral versions of biased content while preserving facts."
+          />
+          <ModernCard
+            title="Source Credibility"
+            description="Evaluate sources based on historical accuracy and metadata analysis."
+          />
+          <ModernCard
+            title="AI Chat Assistant"
+            description="Ask questions about bias findings and get detailed explanations."
+          />
+          <ModernCard
+            title="Fact-Check Links"
+            description="Automatically link claims to verified fact-checks from trusted sources."
+          />
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="mt-20 py-8 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 text-center text-gray-500">
+          <p>© 2025 DeepSeer. Built for transparent news analysis.</p>
+        </div>
+      </footer>
     </div>
   );
 }
